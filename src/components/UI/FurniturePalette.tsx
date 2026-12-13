@@ -18,6 +18,8 @@ const CATEGORY_LABEL: Record<FurnitureCategory, string> = {
   bedsideTable: 'Bedside tables',
   wardrobe: 'Wardrobes',
   chest: 'Chests of drawers',
+  sideboard: 'Sideboards',
+  piano: 'Pianos',
   desk: 'Desks',
   diningTable: 'Dining tables',
   tvUnit: 'TV units',

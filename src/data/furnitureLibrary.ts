@@ -72,6 +72,10 @@ export const FURNITURE_LIBRARY: FurnitureLibraryEntry[] = [
   { id: 'wardrobe-double', category: 'wardrobe', name: 'Wardrobe (double)', defaultW: 100, defaultD: 60, source: 'generic' },
   { id: 'wardrobe-triple', category: 'wardrobe', name: 'Wardrobe (triple)', defaultW: 150, defaultD: 60, source: 'generic' },
   { id: 'chest-drawers', category: 'chest', name: 'Chest of drawers', defaultW: 80, defaultD: 45, source: 'generic' },
+  // Next Birlea sideboard — footprint as given (seller-listed, H not a floor dimension).
+  { id: 'sideboard-birlea', category: 'sideboard', name: 'Next Birlea sideboard', defaultW: 160, defaultD: 45, source: 'considering' },
+  // DP-10X digital piano — footprint as given (H not a floor dimension).
+  { id: 'piano-dp10x', category: 'piano', name: 'DP-10X piano', defaultW: 138, defaultD: 42, source: 'considering' },
   { id: 'desk', category: 'desk', name: 'Desk', defaultW: 120, defaultD: 60, source: 'generic' },
 
   { id: 'dining-table-4', category: 'diningTable', name: 'Dining table (4-seat)', defaultW: 120, defaultD: 80, source: 'generic' },

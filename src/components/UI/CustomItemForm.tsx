@@ -15,6 +15,8 @@ const CATEGORIES: FurnitureCategory[] = [
   'bedsideTable',
   'wardrobe',
   'chest',
+  'sideboard',
+  'piano',
   'desk',
   'diningTable',
   'tvUnit',

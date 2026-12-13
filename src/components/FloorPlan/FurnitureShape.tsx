@@ -171,6 +171,51 @@ function BedsideTableShape({ item, colliding }: ShapeProps) {
   )
 }
 
+function SideboardShape({ item, colliding }: ShapeProps) {
+  const { w, d } = item
+  const fill = colliding ? '#c0605a' : '#6f5a42'
+  const doors = 3
+  return (
+    <g>
+      <rect x={0} y={0} width={w} height={d} fill={fill} stroke="#00000040" strokeWidth={1} />
+      {Array.from({ length: doors - 1 }, (_, i) => (
+        <line key={i} x1={((i + 1) * w) / doors} y1={2} x2={((i + 1) * w) / doors} y2={d - 2} stroke="#00000035" strokeWidth={1} />
+      ))}
+      {Array.from({ length: doors }, (_, i) => (
+        <circle key={i} cx={((i + 0.5) * w) / doors} cy={d * 0.5} r={1.6} fill="#eee" />
+      ))}
+    </g>
+  )
+}
+
+function PianoShape({ item, colliding }: ShapeProps) {
+  const { w, d } = item
+  const fill = colliding ? '#c0605a' : '#2e2622'
+  const keybedDepth = Math.min(10, d * 0.2)
+  return (
+    <g>
+      <rect x={0} y={0} width={w} height={d} fill={fill} stroke="#00000050" strokeWidth={1} />
+      {/* keybed along the front edge */}
+      <rect x={w * 0.03} y={d - keybedDepth - 2} width={w * 0.94} height={keybedDepth} fill="#f2ede4" stroke="#00000020" strokeWidth={0.5} />
+      {Array.from({ length: Math.round((w * 0.94) / 8) }, (_, i) => (
+        <line
+          key={i}
+          x1={w * 0.03 + i * 8}
+          y1={d - keybedDepth - 2}
+          x2={w * 0.03 + i * 8}
+          y2={d - 2}
+          stroke="#00000025"
+          strokeWidth={0.75}
+        />
+      ))}
+      {/* pedals */}
+      <circle cx={w / 2 - 6} cy={d - 1} r={1.4} fill="#c9a876" />
+      <circle cx={w / 2} cy={d - 1} r={1.4} fill="#c9a876" />
+      <circle cx={w / 2 + 6} cy={d - 1} r={1.4} fill="#c9a876" />
+    </g>
+  )
+}
+
 function DeskShape({ item, colliding }: ShapeProps) {
   const { w, d } = item
   const fill = colliding ? '#c0605a' : '#a9866a'
@@ -243,6 +288,10 @@ export function FurnitureShapeBody(props: ShapeProps) {
       return <WardrobeShape {...props} />
     case 'chest':
       return <ChestShape {...props} />
+    case 'sideboard':
+      return <SideboardShape {...props} />
+    case 'piano':
+      return <PianoShape {...props} />
     case 'desk':
       return <DeskShape {...props} />
     case 'diningTable':
